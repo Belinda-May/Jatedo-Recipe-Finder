@@ -1,0 +1,10 @@
+a.card {
+  color: inherit;
+  text-decoration: none;
+}
+
+.detail-img {
+  max-width: 400px;
+  width: 100%;
+  border-radius: 10px;
+}
