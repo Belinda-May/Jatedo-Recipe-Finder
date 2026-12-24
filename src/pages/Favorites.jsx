@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import MealCard from '../components/MealCard'
 import useFavorites from '../hooks/useFavorites'
 
@@ -6,11 +5,17 @@ function Favorites() {
   const { favorites, isFavorite, toggleFavorite } = useFavorites()
 
   return (
-    <div className="app">
-      <Link to="/">← Back to search</Link>
-      <h1>Your Favorites</h1>
-
-      {favorites.length === 0 && <p>No favorites yet. Go find some recipes!</p>}
+    <main className="page">
+      <section className="hero">
+        <h1>
+          Your <span>favorites</span>
+        </h1>
+        <p>
+          {favorites.length === 0
+            ? 'Nothing saved yet. Tap the heart on any recipe.'
+            : `${favorites.length} saved recipe${favorites.length === 1 ? '' : 's'}`}
+        </p>
+      </section>
 
       <div className="grid">
         {favorites.map((meal) => (
@@ -22,7 +27,7 @@ function Favorites() {
           />
         ))}
       </div>
-    </div>
+    </main>
   )
 }
 

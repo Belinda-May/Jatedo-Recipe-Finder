@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import MealCard from '../components/MealCard'
 import useFavorites from '../hooks/useFavorites'
 
@@ -11,7 +11,7 @@ function Home() {
   const [meals, setMeals] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
-  const { isFavorite, toggleFavorite, favorites } = useFavorites()
+  const { isFavorite, toggleFavorite } = useFavorites()
 
   useEffect(() => {
     if (!searchTerm) return
@@ -37,24 +37,31 @@ function Home() {
   }
 
   return (
-    <div className="app">
-      <h1>Recipe Finder</h1>
-      <Link to="/favorites">♥ Favorites ({favorites.length})</Link>
+    <main className="page">
+      <section className="hero">
+        <h1>
+          Find your next <span>favorite meal</span>
+        </h1>
+        <p>Search thousands of recipes, save the ones you love.</p>
 
-      <div className="search">
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-          placeholder="Search for a meal..."
-        />
-        <button onClick={handleSearch}>Search</button>
-      </div>
+        <div className="search">
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+            placeholder="Try chicken, pasta, curry..."
+          />
+          <button onClick={handleSearch}>Search</button>
+        </div>
+      </section>
 
-      {loading && <p>Loading...</p>}
-      {error && <p className="error">{error}</p>}
+      {loading && <div className="spinner" />}
+      {error && <p className="status error">{error}</p>}
+      {!searchTerm && !loading && (
+        <p className="status">Type something above to get started.</p>
+      )}
       {!loading && !error && searchTerm && meals.length === 0 && (
-        <p>No recipes found.</p>
+        <p className="status">No recipes found for "{searchTerm}".</p>
       )}
 
       <div className="grid">
@@ -67,7 +74,7 @@ function Home() {
           />
         ))}
       </div>
-    </div>
+    </main>
   )
 }
 
