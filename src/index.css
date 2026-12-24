@@ -1,10 +1,29 @@
-a.card {
-  color: inherit;
-  text-decoration: none;
-}
-
 .detail-img {
   max-width: 400px;
   width: 100%;
   border-radius: 10px;
+}
+.card {
+  position: relative;
+}
+
+.card a {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #d6336c;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }

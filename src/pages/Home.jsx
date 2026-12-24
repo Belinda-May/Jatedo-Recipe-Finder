@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import MealCard from '../components/MealCard'
+import useFavorites from '../hooks/useFavorites'
 
 function Home() {
   const [query, setQuery] = useState('')
@@ -7,10 +9,11 @@ function Home() {
   const [meals, setMeals] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const { isFavorite, toggleFavorite, favorites } = useFavorites()
 
   useEffect(() => {
     if (!searchTerm) return
- 
+
     setLoading(true)
     setError(null)
 
@@ -27,6 +30,7 @@ function Home() {
   return (
     <div className="app">
       <h1>Recipe Finder</h1>
+      <Link to="/favorites">♥ Favorites ({favorites.length})</Link>
 
       <div className="search">
         <input
@@ -45,11 +49,12 @@ function Home() {
 
       <div className="grid">
         {meals.map((meal) => (
-          <Link to={`/recipe/${meal.idMeal}`} className="card" key={meal.idMeal}>
-            <img src={meal.strMealThumb} alt={meal.strMeal} />
-            <h3>{meal.strMeal}</h3>
-            <p>{meal.strCategory} · {meal.strArea}</p>
-          </Link>
+          <MealCard
+            key={meal.idMeal}
+            meal={meal}
+            isFavorite={isFavorite(meal.idMeal)}
+            onToggleFavorite={toggleFavorite}
+          />
         ))}
       </div>
     </div>

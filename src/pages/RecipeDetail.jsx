@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import useFavorites from '../hooks/useFavorites'
 
 function RecipeDetail() {
   const { id } = useParams()
   const [meal, setMeal] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const { isFavorite, toggleFavorite } = useFavorites()
 
   useEffect(() => {
     setLoading(true)
@@ -29,6 +31,9 @@ function RecipeDetail() {
     <div className="app">
       <Link to="/">← Back</Link>
       <h1>{meal.strMeal}</h1>
+      <button onClick={() => toggleFavorite(meal)}>
+        {isFavorite(meal.idMeal) ? '♥ Saved' : '♡ Save to favorites'}
+      </button>
       <img src={meal.strMealThumb} alt={meal.strMeal} className="detail-img" />
       <p>{meal.strCategory} · {meal.strArea}</p>
       <p>{meal.strInstructions}</p>
@@ -36,4 +41,4 @@ function RecipeDetail() {
   )
 }
 
-export default RecipeDetail 
+export default RecipeDetail
