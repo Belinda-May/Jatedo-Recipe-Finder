@@ -365,3 +365,26 @@ button {
     padding: 14px 18px;
   }
 }
+.brand-sub {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid #e3d6c8;
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 24px;
+  border-top: 1px solid #eadfd3;
+}
+
+@media (max-width: 500px) {
+  .brand-sub {
+    display: none;
+  }
+}

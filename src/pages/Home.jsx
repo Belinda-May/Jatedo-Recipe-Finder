@@ -40,8 +40,11 @@ function Home() {
     <main className="page">
       <section className="hero">
         <h1>
+  Welcome to <span>Jatedo</span>
+</h1>
+        <h2>
           Find your next <span>favorite meal</span>
-        </h1>
+        </h2>
         <p>Search thousands of recipes, save the ones you love.</p>
 
         <div className="search">

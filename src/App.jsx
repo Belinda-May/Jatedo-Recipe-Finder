@@ -8,7 +8,8 @@ function App() {
     <>
       <header className="navbar">
         <Link to="/" className="brand">
-          🍳 Recipe<span>Finder</span>
+          🍳 <span>Jatedo</span>
+          <small className="brand-sub">Recipe Finder</small>
         </Link>
         <NavLink to="/favorites" className="nav-link">
           ♥ Favorites
@@ -20,6 +21,10 @@ function App() {
         <Route path="/recipe/:id" element={<RecipeDetail />} />
         <Route path="/favorites" element={<Favorites />} />
       </Routes>
+
+      <footer className="footer">
+        Made by Jatedo · Recipes from TheMealDB
+      </footer>
     </>
   )
 }
