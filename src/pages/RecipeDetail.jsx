@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import useFavorites from '../hooks/useFavorites'
 
 function RecipeDetail() {
   const { id } = useParams()
+  const navigate = useNavigate()
   const [meal, setMeal] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -29,7 +30,7 @@ function RecipeDetail() {
 
   return (
     <div className="app">
-      <Link to="/">← Back</Link>
+      <button onClick={() => navigate(-1)}>← Back</button>
       <h1>{meal.strMeal}</h1>
       <button onClick={() => toggleFavorite(meal)}>
         {isFavorite(meal.idMeal) ? '♥ Saved' : '♡ Save to favorites'}

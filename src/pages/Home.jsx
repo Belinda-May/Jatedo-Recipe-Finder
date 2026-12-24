@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import MealCard from '../components/MealCard'
 import useFavorites from '../hooks/useFavorites'
 
 function Home() {
-  const [query, setQuery] = useState('')
-  const [searchTerm, setSearchTerm] = useState('')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const searchTerm = searchParams.get('q') || ''
+
+  const [query, setQuery] = useState(searchTerm)
   const [meals, setMeals] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
@@ -17,7 +19,9 @@ function Home() {
     setLoading(true)
     setError(null)
 
-    fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${searchTerm}`)
+    fetch(
+      `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(searchTerm)}`
+    )
       .then((res) => {
         if (!res.ok) throw new Error('Request failed')
         return res.json()
@@ -26,6 +30,11 @@ function Home() {
       .catch(() => setError('Something went wrong. Please try again.'))
       .finally(() => setLoading(false))
   }, [searchTerm])
+
+  const handleSearch = () => {
+    const trimmed = query.trim()
+    if (trimmed) setSearchParams({ q: trimmed })
+  }
 
   return (
     <div className="app">
@@ -36,9 +45,10 @@ function Home() {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
           placeholder="Search for a meal..."
         />
-        <button onClick={() => setSearchTerm(query)}>Search</button>
+        <button onClick={handleSearch}>Search</button>
       </div>
 
       {loading && <p>Loading...</p>}
